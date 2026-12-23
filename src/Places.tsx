@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react'
 import type { Run } from './App'
+import { canSearch, kakaoPlaceUrl } from './kakao'
 import { formatDate, mapUrl, parseShare, rankPlaces, safeUrl, visitedDates, wantCount } from './logic'
+import { PlaceSearch } from './PlaceSearch'
 import { CATEGORIES, type Category, type Data, type Place, type PlaceInput, type Store } from './types'
 import { Field, Icon, Sheet } from './ui'
 
@@ -127,7 +129,7 @@ function PlaceSheet({ place, onClose, onSave, onDelete }: {
     <Sheet title={place ? '장소 수정' : '장소 추가'} onClose={onClose}>
       <form onSubmit={submit} noValidate>
         {!place && (
-          <Field label="지도 앱에서 공유한 내용" hint="네이버 지도나 카카오맵의 공유 내용을 붙여 넣으면 아래 칸을 채워 드려요.">
+          <Field label="지도 앱에서 공유한 내용" hint="네이버 지도나 카카오맵에서 장소를 공유해 복사한 내용을 붙여 넣으면 아래 칸을 채워 드려요.">
             <textarea
               rows={2}
               onChange={(e) => {
@@ -137,7 +139,10 @@ function PlaceSheet({ place, onClose, onSave, onDelete }: {
             />
           </Field>
         )}
-        <Field label="이름" hint={error.name}>
+        {!place && canSearch && (
+          <PlaceSearch onPick={(query, id) => set({ name: query.slice(0, 60), url: kakaoPlaceUrl(id) })} />
+        )}
+        <Field label="이름" hint={error.name ?? (canSearch ? '우리끼리 부르는 이름으로 바꿔도 돼요.' : undefined)}>
           <input value={v.name} maxLength={60} aria-invalid={Boolean(error.name)} onChange={(e) => set({ name: e.target.value })} />
         </Field>
         <Field label="지역">

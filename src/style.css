@@ -124,6 +124,10 @@ summary { min-height: 44px; font-weight: 600; cursor: pointer; line-height: 44px
 .sheet form.quick { grid-template-columns: 1fr auto; align-items: end; }
 .pick button { display: grid; width: 100%; padding: 12px 0; text-align: left; border-bottom: 1px solid var(--rule); }
 
+.search { display: grid; gap: 8px; }
+.search .pick { max-height: 264px; overflow-y: auto; }
+.picked { display: grid; padding: 12px 14px; border-radius: 10px; background: var(--page); }
+
 .gate { min-height: 100dvh; max-width: 400px; margin: 0 auto; padding: 24px; display: grid; align-content: center; justify-items: start; gap: 16px; }
 .toast { position: fixed; inset: auto 20px 24px; display: grid; justify-items: center; pointer-events: none; }
 .toast p { padding: 12px 18px; border-radius: 10px; background: var(--ink); color: var(--on-ink); }

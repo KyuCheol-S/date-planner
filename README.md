@@ -18,6 +18,14 @@
 
 `firebaseConfig`는 브라우저에 공개되는 식별자이며 비밀번호가 아닙니다. 데이터는 5번 규칙과 6번 허용 목록이 지킵니다. 서비스 계정 키(JSON)는 필요하지 않으니 저장소에 올리지 마세요.
 
+## 카카오맵 장소 검색
+
+1. [카카오 개발자 사이트](https://developers.kakao.com/console/app)에서 앱을 만들고 **카카오맵 > 사용 설정**을 ON으로 바꿉니다. 무료 쿼터는 계정에서 처음 활성화한 앱에만 주어집니다.
+2. **플랫폼 키 > JavaScript 키** 설정의 **JavaScript SDK 도메인**에 배포 주소(`https://<GitHub 아이디>.github.io`)를 등록합니다.
+3. JavaScript 키를 `src/kakaoConfig.ts`에 넣습니다. REST API 키와 Admin 키는 넣지 않습니다.
+
+카카오 정책상 검색 결과의 주소와 좌표는 저장할 수 없습니다. 이 앱은 사용자가 적은 이름과 카카오맵 장소 링크만 저장합니다.
+
 ## 배포
 
 저장소 **Settings > Pages > Source**를 **GitHub Actions**로 바꾸면 `main`에 올릴 때마다 테스트와 빌드를 거쳐 배포됩니다.
