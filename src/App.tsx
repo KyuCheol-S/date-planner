@@ -54,17 +54,17 @@ export function App({ store, email, onSignOut }: { store: Store; email?: string;
   }
   if (!data) return <main className="gate" aria-busy="true"><p>불러오는 중이에요.</p></main>
 
-  const planId = hash.match(/^#\/plan\/(.+)$/)?.[1]
+  const planId = hash.match(/^#plan-(.+)$/)?.[1]
   const plan = planId && data.plans.find((p) => p.id === planId)
-  const onPlaces = hash === '#/places'
+  const onPlaces = hash === '#places'
 
   return (
     <>
       <header className="top">
-        <a className="brand" href="#/">하루 코스</a>
+        <a className="brand" href="#courses">하루 코스</a>
         <nav aria-label="주 메뉴">
-          <a href="#/" aria-current={onPlaces ? undefined : 'page'}>코스</a>
-          <a href="#/places" aria-current={onPlaces ? 'page' : undefined}>장소</a>
+          <a href="#courses" aria-current={onPlaces ? undefined : 'page'}>코스</a>
+          <a href="#places" aria-current={onPlaces ? 'page' : undefined}>장소</a>
         </nav>
         {onSignOut ? (
           <button className="text-btn account" onClick={onSignOut}>로그아웃</button>

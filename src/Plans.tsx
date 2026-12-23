@@ -36,7 +36,7 @@ export function PlanList({ data, store, run, missing }: { data: Data; store: Sto
 
   const card = (p: Plan, lead = false) => (
     <li key={p.id} style={lineColor(p)}>
-      <a className={lead ? 'plan lead' : 'plan'} href={`#/plan/${p.id}`}>
+      <a className={lead ? 'plan lead' : 'plan'} href={`#plan-${p.id}`}>
         <span className="when">{formatDate(p.date)} {p.start}<b>{dDay(p.date)}</b></span>
         <strong>{p.title || '이름 없는 코스'}</strong>
         <MiniLine plan={p} />
@@ -69,7 +69,7 @@ export function PlanList({ data, store, run, missing }: { data: Data; store: Sto
           onSave={(input) => {
             const { id, done } = store.addPlan(input)
             run(done)
-            location.hash = `#/plan/${id}`
+            location.hash = `#plan-${id}`
           }}
         />
       )}
@@ -132,7 +132,7 @@ export function PlanDetail({ plan, data, store, run }: { plan: Plan; data: Data;
 
   return (
     <section className="page detail" style={lineColor(plan)}>
-      <a className="back" href="#/"><Icon name="back" />코스 목록</a>
+      <a className="back" href="#courses"><Icon name="back" />코스 목록</a>
       <div className="page-head">
         <div>
           <h1>{plan.title || '이름 없는 코스'}</h1>
@@ -204,7 +204,7 @@ export function PlanDetail({ plan, data, store, run }: { plan: Plan; data: Data;
             setSheet(null)
           }}
           onDelete={() => {
-            location.hash = '#/'
+            location.hash = '#courses'
             run(store.deletePlan(plan.id))
           }}
         />
