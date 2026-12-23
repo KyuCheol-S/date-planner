@@ -126,7 +126,8 @@ summary { min-height: 44px; font-weight: 600; cursor: pointer; line-height: 44px
 
 .search { display: grid; gap: 8px; }
 .search .pick { max-height: 264px; overflow-y: auto; }
-.picked { display: grid; padding: 12px 14px; border-radius: 10px; background: var(--page); }
+.picked:empty { display: none; }
+.picked:not(:empty) { display: grid; padding: 12px 14px; border-radius: 10px; background: var(--page); }
 
 .gate { min-height: 100dvh; max-width: 400px; margin: 0 auto; padding: 24px; display: grid; align-content: center; justify-items: start; gap: 16px; }
 .toast { position: fixed; inset: auto 20px 24px; display: grid; justify-items: center; pointer-events: none; }

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import type { Run } from './App'
 import { canSearch, kakaoPlaceUrl } from './kakao'
 import { formatDate, mapUrl, parseShare, rankPlaces, safeUrl, visitedDates, wantCount } from './logic'
@@ -112,6 +112,8 @@ function PlaceSheet({ place, onClose, onSave, onDelete }: {
   })
   const [error, setError] = useState<{ name?: string; url?: string }>({})
   const [confirming, setConfirming] = useState(false)
+  const [pasted, setPasted] = useState('')
+  const nameRef = useRef<HTMLInputElement>(null)
   const set = (patch: Partial<PlaceInput>) => setV((o) => ({ ...o, ...patch }))
 
   const submit = (e: FormEvent) => {
@@ -129,21 +131,26 @@ function PlaceSheet({ place, onClose, onSave, onDelete }: {
     <Sheet title={place ? '장소 수정' : '장소 추가'} onClose={onClose}>
       <form onSubmit={submit} noValidate>
         {!place && (
-          <Field label="지도 앱에서 공유한 내용" hint="네이버 지도나 카카오맵에서 장소를 공유해 복사한 내용을 붙여 넣으면 아래 칸을 채워 드려요.">
+          <Field label="지도 앱에서 공유한 내용" hint="네이버 지도나 카카오맵에서 복사한 링크나 공유 내용을 붙여 넣어 주세요.">
             <textarea
               rows={2}
               onChange={(e) => {
                 const found = parseShare(e.target.value)
-                if (found) set(found)
+                if (!found) return setPasted('')
+                set(found)
+                setPasted(found.name ? '이름과 링크를 채웠어요. 맞는지 확인해 주세요.' : '지도 링크를 담았어요. 이름만 적으면 저장할 수 있어요.')
+                // PC에서 복사하면 링크만 온다. 이름을 바로 적을 수 있게 옮겨 준다.
+                if (!found.name) nameRef.current?.focus()
               }}
             />
           </Field>
         )}
+        {!place && <p className="picked" role="status">{pasted}</p>}
         {!place && canSearch && (
           <PlaceSearch onPick={(query, id) => set({ name: query.slice(0, 60), url: kakaoPlaceUrl(id) })} />
         )}
         <Field label="이름" hint={error.name ?? (canSearch ? '우리끼리 부르는 이름으로 바꿔도 돼요.' : undefined)}>
-          <input value={v.name} maxLength={60} aria-invalid={Boolean(error.name)} onChange={(e) => set({ name: e.target.value })} />
+          <input ref={nameRef} value={v.name} maxLength={60} aria-invalid={Boolean(error.name)} onChange={(e) => set({ name: e.target.value })} />
         </Field>
         <Field label="지역">
           <input value={v.area} maxLength={40} placeholder="예: 서울 성동구" onChange={(e) => set({ area: e.target.value })} />

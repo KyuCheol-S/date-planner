@@ -63,6 +63,8 @@ describe('날짜와 장소', () => {
       url: 'https://naver.me/abc', name: '서울숲', area: '서울 성동구',
     })
     expect(L.parseShare('[카카오맵] 서울숲\n서울 성동구 뚝섬로 273\nhttps://kko.to/abc')?.name).toBe('서울숲')
+    // PC 네이버 지도에서 복사하면 링크만 온다.
+    expect(L.parseShare('https://naver.me/5AbCdEfG')).toEqual({ url: 'https://naver.me/5AbCdEfG' })
     expect(L.parseShare('서울숲')).toBeNull()
   })
 })
